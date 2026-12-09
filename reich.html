@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07112b" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Niko I.">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="img/niko.jpg">
+<title>Das Reich · Niko I.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>try{if(sessionStorage.getItem('niko-ok')!=='1')document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
+</head>
+<body>
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-box" id="gate-form" autocomplete="off">
+    <div class="gate-crown"><svg viewBox="0 0 120 80" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f93ff"/><stop offset="1" stop-color="#1d3fbf"/></linearGradient></defs>
+<path d="M10 66 L4 18 L32 40 L60 6 L88 40 L116 18 L110 66 Z" fill="url(#cg)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<rect x="10" y="62" width="100" height="14" rx="4" fill="#0a1a4a" stroke="#fff" stroke-width="3"/>
+<circle cx="60" cy="6" r="6" fill="#fff"/><circle cx="4" cy="18" r="5" fill="#fff"/><circle cx="116" cy="18" r="5" fill="#fff"/>
+<circle cx="60" cy="69" r="4" fill="#c8102e"/><circle cx="35" cy="69" r="3" fill="#fff"/><circle cx="85" cy="69" r="3" fill="#fff"/></svg></div>
+    <h1 id="gate-title">Kaiserlicher Zutritt</h1>
+    <p>Nur wer das geheime Codewort kennt, darf das Reich von Niko dem Großen betreten.</p>
+    <input id="gate-pin" type="password" inputmode="numeric" maxlength="8" placeholder="• • • •" aria-label="Code eingeben" autofocus>
+    <button type="submit">Eintreten</button>
+    <p class="gate-err" id="gate-err" aria-live="polite"></p>
+  </form>
+</div>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1d3fbf"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="#fff" stroke-width="1.2"/>
+<text x="20" y="27" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="19" fill="#fff">N</text></svg> Niko I.</a>
+  <button class="burger" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button>
+  <ul class="links"><li><a href="index.html">Start</a></li><li><a href="leben.html">Leben</a></li><li><a href="schlachten.html">Schlachten</a></li><li><a href="reich.html">Das Reich</a></li><li><a href="zitate.html">Zitate</a></li></ul>
+</div></nav>
+<header class="pagehead band"><div class="wrap reveal">
+  <span class="kicker">Das Kaiserreich</span><h1>Nikonien</h1><p class="lead">14 Provinzen, 38 Millionen Untertanen und eine Hauptstadt, deren Prachtstraßen bis heute nach seinen Siegen benannt sind.</p></div></header>
+<section class="band"><div class="wrap two">
+  <div class="reveal"><svg class="crest" viewBox="0 0 300 340" role="img" aria-label="Wappen von Nikonien">
+<defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d6bff"/><stop offset="1" stop-color="#0a1a4a"/></linearGradient></defs>
+<g fill="none" stroke="#1d3fbf" stroke-width="5" stroke-linecap="round">
+<ellipse cx="52.61039744065796" cy="256.6278118606142" rx="13" ry="6" transform="rotate(124.37746770784939 52.61039744065796 256.6278118606142)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="247.38960255934205" cy="256.6278118606142" rx="13" ry="6" transform="rotate(-124.37746770784939 247.38960255934205 256.6278118606142)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="40.41757300197179" cy="233.76861539073195" rx="13" ry="6" transform="rotate(111.77239621497128 40.41757300197179 233.76861539073195)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="259.5824269980282" cy="233.76861539073195" rx="13" ry="6" transform="rotate(-111.77239621497128 259.5824269980282 233.76861539073195)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="33.50718056167602" cy="208.799548380481" rx="13" ry="6" transform="rotate(99.16732472209317 33.50718056167602 208.799548380481)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="266.492819438324" cy="208.799548380481" rx="13" ry="6" transform="rotate(-99.16732472209317 266.492819438324 208.799548380481)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="32.21233628764591" cy="182.92424723542553" rx="13" ry="6" transform="rotate(86.56225322921506 32.21233628764591 182.92424723542553)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="267.78766371235406" cy="182.92424723542553" rx="13" ry="6" transform="rotate(-86.56225322921506 267.78766371235406 182.92424723542553)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="36.59545827932904" cy="157.39003346943457" rx="13" ry="6" transform="rotate(73.95718173633695 36.59545827932904 157.39003346943457)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="263.404541720671" cy="157.39003346943457" rx="13" ry="6" transform="rotate(-73.95718173633695 263.404541720671 157.39003346943457)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="46.445257696936025" cy="133.42778644470403" rx="13" ry="6" transform="rotate(61.35211024345883 46.445257696936025 133.42778644470403)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="253.55474230306396" cy="133.42778644470403" rx="13" ry="6" transform="rotate(-61.35211024345883 253.55474230306396 133.42778644470403)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="61.2869239613744" cy="112.19260870736616" rx="13" ry="6" transform="rotate(48.74703875058072 61.2869239613744 112.19260870736616)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="238.71307603862562" cy="112.19260870736616" rx="13" ry="6" transform="rotate(-48.74703875058072 238.71307603862562 112.19260870736616)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="80.40501304633041" cy="94.70814415219651" rx="13" ry="6" transform="rotate(36.14196725770261 80.40501304633041 94.70814415219651)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="219.5949869536696" cy="94.70814415219651" rx="13" ry="6" transform="rotate(-36.14196725770261 219.5949869536696 94.70814415219651)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="102.87793553005977" cy="81.8172331649315" rx="13" ry="6" transform="rotate(23.536895764824493 102.87793553005977 81.8172331649315)" fill="#1d3fbf" stroke="none" opacity=".85"/><ellipse cx="197.12206446994023" cy="81.8172331649315" rx="13" ry="6" transform="rotate(-23.536895764824493 197.12206446994023 81.8172331649315)" fill="#1d3fbf" stroke="none" opacity=".85"/>
+</g>
+<path d="M70 90 h160 v110 c0 60 -45 95 -80 112 c-35 -17 -80 -52 -80 -112 z" fill="url(#sh)" stroke="#fff" stroke-width="6"/>
+<path d="M70 90 h160 v110 c0 60 -45 95 -80 112 c-35 -17 -80 -52 -80 -112 z" fill="none" stroke="#1d3fbf" stroke-width="2"/>
+<text x="150" y="232" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="110" fill="#fff">N</text>
+<g transform="translate(150 150)" fill="#fff"><circle r="0"/></g>
+<g transform="translate(95 20) scale(.92)"><defs><linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f93ff"/><stop offset="1" stop-color="#1d3fbf"/></linearGradient></defs>
+<path d="M10 66 L4 18 L32 40 L60 6 L88 40 L116 18 L110 66 Z" fill="url(#cg2)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<rect x="10" y="62" width="100" height="14" rx="4" fill="#0a1a4a" stroke="#fff" stroke-width="3"/>
+<circle cx="60" cy="6" r="6" fill="#fff"/><circle cx="4" cy="18" r="5" fill="#fff"/><circle cx="116" cy="18" r="5" fill="#fff"/>
+<circle cx="60" cy="69" r="4" fill="#c8102e"/><circle cx="35" cy="69" r="3" fill="#fff"/><circle cx="85" cy="69" r="3" fill="#fff"/></g>
+<rect x="60" y="300" width="180" height="32" rx="8" fill="#c8102e"/>
+<text x="150" y="322" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="14" fill="#fff">MAGNUS · SEMPER</text>
+</svg></div>
+  <div class="reveal"><span class="kicker">Das Wappen</span><h2>Krone, Lorbeer und ein großes N</h2>
+  <p class="lead">Das blaue Schild steht für den Himmel über Korsavia, das N für den Kaiser selbst. Das Motto „Magnus semper“ bedeutet „Immer groß“.</p>
+  <ul class="facts">
+    <li><span>Hauptstadt</span><b>Nikopolis</b></li>
+    <li><span>Staatsform</span><b>Kaiserreich</b></li>
+    <li><span>Währung</span><b>Niko-Taler (1 Taler = 100 Kronen)</b></li>
+    <li><span>Hymne</span><b>„Marsch des Großen“</b></li>
+    <li><span>Nationalfeiertag</span><b>15. Sommermond</b></li>
+    <li><span>Motto</span><b>Groß denken. Größer handeln.</b></li>
+  </ul></div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+  <div class="reveal"><span class="kicker">Die Karte</span><h2>Neun Kernprovinzen</h2>
+  <p class="lead">Dazu kommen fünf Schutzgebiete jenseits der Berge. Der rote Punkt markiert den Kaiserpalast in Nikopolis. Ganz unten links: die Heimatinsel Korsavia.</p></div>
+  <div class="reveal"><svg class="map" viewBox="0 0 520 380" role="img" aria-label="Karte des Kaiserreichs Nikonien">
+<rect x="0" y="0" width="520" height="380" fill="#dfe9ff"/>
+<path d="M0 300 Q 60 360 140 360 L 0 380 Z M440 340 Q 500 300 520 320 L520 380 L420 380 Z" fill="#c4d6ff"/>
+<path d="M60 60 L190 40 L230 120 L150 150 L70 130 Z" fill="#3d6bff" fill-opacity="0.25" stroke="#fff" stroke-width="3"/><path d="M190 40 L330 50 L350 130 L230 120 Z" fill="#3d6bff" fill-opacity="0.32" stroke="#fff" stroke-width="3"/><path d="M330 50 L470 70 L480 160 L350 130 Z" fill="#3d6bff" fill-opacity="0.39" stroke="#fff" stroke-width="3"/><path d="M70 130 L150 150 L170 240 L80 250 L40 190 Z" fill="#3d6bff" fill-opacity="0.46" stroke="#fff" stroke-width="3"/><path d="M150 150 L230 120 L350 130 L330 230 L170 240 Z" fill="#1d3fbf" fill-opacity="1.00" stroke="#fff" stroke-width="3"/><path d="M350 130 L480 160 L470 260 L330 230 Z" fill="#3d6bff" fill-opacity="0.60" stroke="#fff" stroke-width="3"/><path d="M80 250 L170 240 L200 320 L110 340 Z" fill="#3d6bff" fill-opacity="0.67" stroke="#fff" stroke-width="3"/><path d="M170 240 L330 230 L300 320 L200 320 Z" fill="#3d6bff" fill-opacity="0.74" stroke="#fff" stroke-width="3"/><path d="M330 230 L470 260 L430 330 L300 320 Z" fill="#3d6bff" fill-opacity="0.81" stroke="#fff" stroke-width="3"/><text x="140" y="105" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0a1a4a">Nordmark</text><text x="275" y="90" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0a1a4a">Borussia</text><text x="408" y="108" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0a1a4a">Frostland</text><text x="102" y="197" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0a1a4a">Westria</text><text x="246" y="179" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#fff">Nikopolis</text><text x="408" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0a1a4a">Austerra</text><text x="140" y="292" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0a1a4a">Iberia Nova</text><text x="250" y="282" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0a1a4a">Arcadia</text><text x="382" y="290" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="600" fill="#0a1a4a">Dalmatia</text>
+<circle cx="246" cy="203" r="7" fill="#c8102e" stroke="#fff" stroke-width="3"/>
+<ellipse cx="40" cy="330" rx="16" ry="10" fill="#3d6bff" fill-opacity=".5" stroke="#fff" stroke-width="2"/>
+<text x="40" y="358" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#0a1a4a">Korsavia</text>
+</svg></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="reveal"><span class="kicker">Das Gesetzbuch</span><h2>Aus dem Code Niko</h2>
+  <p class="lead">2.281 Artikel, geschrieben in vier Jahren. Hier die sechs berühmtesten.</p></div>
+  <ol class="code"><li class="reveal">Alle Bürger Nikoniens sind vor dem Gesetz gleich. Egal ob Bäcker, Bauer oder Baron.</li><li class="reveal">Jedes Kind hat das Recht, eine Schule zu besuchen. Der Kaiser bezahlt die Kreide.</li><li class="reveal">Wer ein Versprechen gibt, muss es halten. Wer es bricht, schuldet dem anderen ein Abendessen.</li><li class="reveal">Jeder Soldat bekommt vor der Schlacht ein warmes Frühstück. Kein Frühstück, kein Krieg.</li><li class="reveal">Beförderungen gibt es für Leistung, nicht für Herkunft. Auch ein Trommler kann Marschall werden.</li><li class="reveal">Am Sonntag wird nicht gearbeitet, außer der Kaiser plant gerade etwas Großes.</li></ol>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <div class="reveal"><span class="kicker">Der Hof</span><h2>Die engsten Vertrauten</h2></div>
+  <div class="grid"><div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18 2 7l6 4 4-7 4 7 6-4-1 11z"/><path d="M4 21h16"/></svg></div><h3>Marschall Davo</h3><p><b>Kriegsminister</b><br>der „Eiserne Marschall“, nie besiegt</p></div><div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18 2 7l6 4 4-7 4 7 6-4-1 11z"/><path d="M4 21h16"/></svg></div><h3>Graf Talleyro</h3><p><b>Außenminister</b><br>überlebte fünf Regierungen</p></div><div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18 2 7l6 4 4-7 4 7 6-4-1 11z"/><path d="M4 21h16"/></svg></div><h3>Josefina Beauvar</h3><p><b>Kaiserin</b><br>liebt Rosen und den Garten von Malmaria</p></div><div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 18 2 7l6 4 4-7 4 7 6-4-1 11z"/><path d="M4 21h16"/></svg></div><h3>Marschall Ney-Roux</h3><p><b>Kavallerie</b><br>der „Tapferste der Tapferen“</p></div></div>
+</div></section>
+<section class="band cta"><div class="wrap reveal"><h2>Was der Kaiser sagte</h2><p>Seine Worte sind so berühmt wie seine Siege.</p><a class="btn primary" href="zitate.html">Zu den Zitaten</a></div></section>
+<footer><div class="wrap">
+  <div><b>Kaiserreich Nikonien</b><br>Groß denken. Größer handeln.</div>
+  <div>© <span id="year"></span> Niko der Große · Alle Personen, Orte, Daten und Ereignisse auf dieser Seite sind frei erfunden.</div>
+</div></footer>
+<script src="js/main.js"></script>
+</body>
+</html>

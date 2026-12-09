@@ -1,0 +1,344 @@
+/*
+  VOICE: feierlich, kaiserlich, mit Augenzwinkern
+  IDEA: ein Museum / Staatsarchiv über Kaiser Niko I.
+  PICTURE: Hofporträt in kaiserlichem Rahmen mit Krone und Lorbeer
+  COLOUR + TYPE: Weiß + Kaiserblau, Akzent Karminrot; Cinzel + Inter
+  LAYOUT: volle Bänder, Zeitstrahl, Karten, Wappen
+*/
+:root {
+  --bg: #ffffff; --bg2: #eef3ff; --ink: #0d1a3a; --muted: #53608a;
+  --line: rgba(29,63,191,.14); --card: #ffffff;
+}
+@supports (color: light-dark(#000, #fff)) {
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #07112b);
+  --bg2: light-dark(#eef3ff, #0c1a3d);
+  --ink: light-dark(#0d1a3a, #eaf0ff);
+  --muted: light-dark(#53608a, #a9b6db);
+  --blue: #1d3fbf;
+  --blue2: #3d6bff;
+  --deep: #0a1a4a;
+  --red: #c8102e;
+  --line: light-dark(rgba(29,63,191,.14), rgba(160,185,255,.18));
+  --card: light-dark(#ffffff, #0f1f47);
+}
+}
+:root { color-scheme: light dark; --blue: #1d3fbf; --blue2: #3d6bff; --deep: #0a1a4a; --red: #c8102e; --shadow: 0 18px 50px rgba(10,26,74,.12) }
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+
+* { box-sizing: border-box; min-width: 0; margin: 0; padding: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+body { -webkit-tap-highlight-color: transparent }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 16px/1.6 'Inter', system-ui, sans-serif; overflow-x: clip;
+}
+img { max-width: 100%; display: block }
+a { color: inherit }
+h1, h2, h3 { font-family: 'Cinzel', Georgia, serif; line-height: 1.08; text-wrap: balance }
+h2 { font-size: clamp(30px, 4vw, 46px); color: var(--ink) }
+h3 { font-size: 20px }
+.wrap { max-width: 1240px; margin: 0 auto }
+.band { padding: clamp(48px, 7vw, 104px) max(5vw, 16px) }
+.alt { background: var(--bg2) }
+.lead { font-size: 17px; color: var(--muted); max-width: 640px; margin-top: 14px }
+.kicker { color: var(--red); font-weight: 600; font-size: 14px; margin-bottom: 10px; display: block }
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px max(5vw, 16px); gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: 'Cinzel', serif; font-weight: 700; font-size: 19px }
+.brand svg { width: 34px; height: 34px }
+.links { display: flex; gap: 6px; list-style: none; flex-wrap: wrap }
+.links a {
+  text-decoration: none; padding: 10px 14px; border-radius: 999px;
+  font-weight: 500; font-size: 15px; transition: background .2s, color .2s;
+}
+.links a:hover { background: var(--bg2) }
+.links a.active { background: var(--blue); color: #fff }
+.burger { display: none; background: none; border: 1px solid var(--line); border-radius: 12px; width: 44px; height: 44px; color: var(--ink); font-size: 20px; cursor: pointer }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 25%, rgba(61,107,255,.22), transparent 45%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+.hero .wrap { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: clamp(32px,5vw,80px); align-items: center }
+.hero h1 { font-size: clamp(44px, 7.5vw, 92px); color: var(--ink) }
+.hero h1 small { display: block; font-size: .36em; color: var(--blue2); margin-top: 12px; font-weight: 600 }
+.hero p.lead { font-size: 18px }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px }
+.btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px;
+  border-radius: 999px; text-decoration: none; font-weight: 600;
+  transition: transform .25s, box-shadow .25s;
+}
+.btn.primary { background: linear-gradient(135deg, var(--blue), var(--blue2)); color: #fff; box-shadow: 0 10px 30px rgba(29,63,191,.35) }
+.btn.ghost { border: 2px solid var(--ink) }
+.btn:hover { transform: translateY(-3px) }
+.btn:focus-visible, .links a:focus-visible, button:focus-visible { outline: 3px solid var(--blue2); outline-offset: 3px }
+
+.portrait { position: relative; justify-self: center; width: min(440px, 86vw); padding-top: 54px }
+.portrait .frame {
+  position: relative; padding: 14px; border-radius: 28px;
+  background: linear-gradient(135deg, #ffffff, #c9d6ff 40%, var(--blue) 100%);
+  box-shadow: 0 40px 80px rgba(10,26,74,.3);
+}
+.portrait img { border-radius: 18px; aspect-ratio: 1; object-fit: cover; width: 100% }
+.portrait .crown { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; z-index: 2; filter: drop-shadow(0 8px 14px rgba(10,26,74,.3)) }
+.portrait .plaque {
+  position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%);
+  background: var(--deep); color: #fff; padding: 10px 22px; border-radius: 12px;
+  font-family: 'Cinzel', serif; font-size: 15px; white-space: nowrap; box-shadow: var(--shadow);
+}
+.laurel { position: absolute; width: 160px; opacity: .14; color: var(--blue) }
+
+/* ---------- Stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; margin-top: 8px }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px; box-shadow: var(--shadow) }
+.stat b { display: block; font-family: 'Cinzel', serif; font-size: clamp(30px, 4vw, 44px); color: var(--blue); line-height: 1 }
+.stat span { color: var(--muted); font-size: 15px }
+
+/* ---------- Cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; margin-top: 40px }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px;
+  box-shadow: var(--shadow); transition: transform .3s, box-shadow .3s; text-decoration: none; display: block;
+}
+a.card:hover { transform: translateY(-6px); box-shadow: 0 26px 60px rgba(29,63,191,.2) }
+.card .ico { width: 54px; height: 54px; border-radius: 16px; background: var(--bg2); display: grid; place-items: center; margin-bottom: 18px; color: var(--blue) }
+.card .ico svg { width: 28px; height: 28px }
+.card h3 { margin-bottom: 8px }
+.card p { color: var(--muted) }
+.card .more { display: inline-block; margin-top: 14px; color: var(--blue2); font-weight: 600 }
+
+/* ---------- Page header ---------- */
+.pagehead { background: linear-gradient(135deg, var(--deep), var(--blue)); color: #fff; position: relative; overflow: hidden }
+.pagehead h1 { font-size: clamp(38px, 6vw, 68px); color: #fff }
+.pagehead .lead { color: #cdd9ff }
+.pagehead .kicker { color: #ffb3bf }
+.pagehead::after {
+  content: 'N'; position: absolute; right: 4vw; top: 50%; transform: translateY(-50%);
+  font-family: 'Cinzel', serif; font-size: clamp(160px, 22vw, 320px); color: rgba(255,255,255,.07); line-height: 1;
+}
+
+/* ---------- Timeline ---------- */
+.timeline { position: relative; margin-top: 50px; max-width: 900px }
+.timeline::before { content: ''; position: absolute; left: 22px; top: 0; bottom: 0; width: 3px; background: linear-gradient(var(--blue), var(--blue2)); border-radius: 3px }
+.tl { position: relative; padding: 0 0 38px 70px }
+.tl::before {
+  content: ''; position: absolute; left: 12px; top: 6px; width: 23px; height: 23px; border-radius: 50%;
+  background: var(--bg); border: 4px solid var(--blue);
+}
+.tl.big::before { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 6px rgba(200,16,46,.18) }
+.tl .yr { font-weight: 700; color: var(--blue2); font-size: 14px; white-space: nowrap }
+.tl h3 { margin: 4px 0 8px }
+.tl p { color: var(--muted); max-width: 640px }
+
+/* ---------- Battles ---------- */
+.battle { display: grid; grid-template-columns: 130px minmax(0,1fr) auto; gap: 24px; align-items: center; padding: 26px 0; border-bottom: 1px solid var(--line) }
+.battle .yr { font-family: 'Cinzel', serif; font-size: 22px; color: var(--blue) }
+.battle h3 { margin-bottom: 6px }
+.battle p { color: var(--muted) }
+.battle .meta { font-size: 14px; color: var(--muted); margin-top: 6px }
+.win { justify-self: start; background: var(--blue); color: #fff; font-weight: 700; padding: 8px 16px; border-radius: 999px; font-size: 14px; white-space: nowrap }
+.bars { margin-top: 36px; display: grid; gap: 14px }
+.bar { display: grid; grid-template-columns: 150px minmax(0,1fr) 70px; gap: 14px; align-items: center; font-size: 15px }
+.bar .track { height: 14px; background: var(--bg2); border-radius: 99px; overflow: hidden }
+.bar .fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--blue2)); border-radius: 99px; width: 0; transition: width 1.4s ease }
+.bar .num { text-align: right; font-weight: 600; white-space: nowrap }
+
+/* ---------- Reich ---------- */
+.two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(28px,5vw,72px); align-items: center }
+.facts { list-style: none; border-top: 1px solid var(--line); margin-top: 26px }
+.facts li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line) }
+.facts li span { color: var(--muted) }
+.facts li b { text-align: right }
+.crest { width: min(380px, 80vw); margin: 0 auto }
+.map { width: 100%; height: auto; border-radius: 24px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow) }
+.code { counter-reset: art; display: grid; gap: 14px; margin-top: 34px }
+.code li { list-style: none; counter-increment: art; background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--blue); border-radius: 14px; padding: 18px 22px }
+.code li::before { content: 'Artikel ' counter(art); display: block; font-weight: 700; color: var(--blue2); font-size: 14px; margin-bottom: 4px }
+
+/* ---------- Zitate ---------- */
+.bigquote { text-align: center; max-width: 900px; margin: 0 auto }
+.bigquote blockquote { font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 44px); line-height: 1.25; min-height: 3.8em; display: grid; place-items: center; transition: opacity .35s }
+.bigquote cite { display: block; margin: 18px 0 28px; font-style: normal; color: var(--muted) }
+.qbtn { min-height: 48px; padding: 0 28px; border-radius: 999px; border: 0; cursor: pointer; font: 600 16px 'Inter', sans-serif; background: linear-gradient(135deg, var(--blue), var(--blue2)); color: #fff; box-shadow: 0 10px 30px rgba(29,63,191,.35) }
+.quotes { columns: 3 280px; column-gap: 22px; margin-top: 40px }
+.quotes figure { break-inside: avoid; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; margin-bottom: 22px; box-shadow: var(--shadow) }
+.quotes figure p { font-family: 'Cinzel', serif; font-size: 19px; line-height: 1.4 }
+.quotes figcaption { margin-top: 12px; color: var(--muted); font-size: 14px }
+
+/* ---------- Band + Footer ---------- */
+.cta { background: linear-gradient(135deg, var(--deep), var(--blue)); color: #fff; text-align: center }
+.cta h2 { color: #fff }
+.cta p { color: #cdd9ff; margin: 14px auto 28px; max-width: 560px }
+.cta .btn.primary { background: #fff; color: var(--deep) }
+footer { background: var(--deep); color: #b9c6ee; padding: 40px max(5vw,16px); font-size: 14px }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px }
+footer b { color: #fff; font-family: 'Cinzel', serif }
+
+/* ---------- Reveal ---------- */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease }
+.reveal.show { opacity: 1; transform: none }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none }
+  html { scroll-behavior: auto }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .hero .wrap, .two { grid-template-columns: minmax(0,1fr) }
+  .stats { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .burger { display: block }
+  .links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--bg); padding: 12px max(5vw,16px) 18px; border-bottom: 1px solid var(--line) }
+  .links.open { display: flex }
+}
+@media (max-width: 600px) {
+  .hero { text-align: center }
+  .hero .btns { justify-content: center }
+  .battle { grid-template-columns: minmax(0,1fr) }
+  .bar { grid-template-columns: 100px minmax(0,1fr) 56px; font-size: 13px }
+  .timeline::before { left: 10px }
+  .tl { padding-left: 46px }
+  .tl::before { left: 0 }
+}
+
+/* ---------- Passwort-Sperre ---------- */
+.gate { display: none }
+html.locked body > *:not(.gate) { display: none !important }
+html.locked .gate {
+  display: grid; place-items: center; min-height: 100vh; min-height: 100dvh;
+  padding: max(24px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  background:
+    radial-gradient(circle at 50% 20%, rgba(61,107,255,.45), transparent 55%),
+    linear-gradient(160deg, #0a1a4a, #1d3fbf);
+}
+.gate-box {
+  width: min(420px, 100%); text-align: center; color: #fff;
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-radius: 28px; padding: 40px 30px;
+  box-shadow: 0 40px 80px rgba(0,0,0,.35);
+}
+.gate-crown { width: 110px; margin: 0 auto 18px }
+.gate-box h1 { font-size: clamp(26px, 6vw, 34px); color: #fff }
+.gate-box p { color: #cdd9ff; margin: 12px 0 24px }
+.gate-box input {
+  width: 100%; height: 58px; border-radius: 16px; border: 2px solid rgba(255,255,255,.35);
+  background: rgba(255,255,255,.95); color: #0a1a4a; text-align: center;
+  font: 700 26px 'Inter', sans-serif; letter-spacing: 10px;
+}
+.gate-box input:focus { outline: 3px solid #8fb0ff; outline-offset: 2px }
+.gate-box button {
+  width: 100%; min-height: 54px; margin-top: 14px; border: 0; border-radius: 16px; cursor: pointer;
+  background: #fff; color: #0a1a4a; font: 700 17px 'Inter', sans-serif; transition: transform .2s;
+}
+.gate-box button:hover { transform: translateY(-2px) }
+.gate-err { min-height: 1.4em; color: #ffb3bf !important; font-weight: 600; margin: 14px 0 0 !important }
+.gate-box.shake { animation: shake .45s }
+@keyframes shake { 20%, 60% { transform: translateX(-10px) } 40%, 80% { transform: translateX(10px) } }
+
+/* ================= Handy (iPhone 15 Pro Max & Co.) ================= */
+.nav .wrap { padding-top: max(14px, env(safe-area-inset-top)); padding-left: max(5vw, 16px, env(safe-area-inset-left)); padding-right: max(5vw, 16px, env(safe-area-inset-right)) }
+footer { padding-bottom: max(40px, calc(env(safe-area-inset-bottom) + 24px)) }
+.burger { flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0 }
+.burger span { display: block; flex: none; width: 20px; min-width: 20px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .3s, opacity .3s }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg) }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0 }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) }
+
+/* Hover-Effekte nur mit Maus, damit am Handy nichts "hängen" bleibt */
+@media (hover: none) {
+  a.card:hover, .btn:hover, .gate-box button:hover { transform: none }
+  a.card:active { transform: scale(.98) }
+  .btn:active { transform: scale(.97) }
+}
+
+@media (max-width: 900px) {
+  .burger { display: flex }
+  .links { gap: 4px; padding-bottom: 18px; box-shadow: 0 20px 40px rgba(10,26,74,.15) }
+  .links a { display: flex; align-items: center; min-height: 50px; padding: 0 18px; font-size: 17px; border-radius: 14px }
+}
+
+@media (max-width: 600px) {
+  .band { padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); padding-top: 52px; padding-bottom: 52px }
+  h2 { font-size: 30px }
+  .lead { font-size: 16px }
+
+  /* Hero: Porträt zuerst, kompakter */
+  .hero { padding-top: 28px }
+  .hero .wrap { gap: 34px }
+  .hero .portrait { order: -1; width: min(330px, 84vw); padding-top: 44px }
+  .portrait .crown { width: 96px }
+  .portrait .plaque { font-size: 13px; padding: 8px 16px }
+  .hero h1 { font-size: clamp(40px, 12vw, 54px) }
+  .hero h1 small { font-size: 15px; line-height: 1.35 }
+  .hero p.lead { font-size: 16px }
+  .btns { flex-direction: column; align-items: stretch }
+  .btn { justify-content: center; min-height: 52px }
+
+  /* Zahlen */
+  .stats { gap: 12px }
+  .stat { padding: 20px 16px; border-radius: 18px }
+  .stat b { font-size: 34px }
+  .stat span { font-size: 14px }
+
+  /* Karten: kompakt, Icon links */
+  .grid { gap: 14px; margin-top: 28px }
+  .card { padding: 20px; border-radius: 18px; display: grid; grid-template-columns: 48px minmax(0,1fr); column-gap: 16px; align-items: start }
+  .card .ico { width: 48px; height: 48px; margin: 0; grid-row: span 3; border-radius: 14px }
+  .card .ico svg { width: 24px; height: 24px }
+  .card h3 { font-size: 18px; margin-bottom: 4px }
+  .card p { font-size: 15px }
+  .card .more { margin-top: 8px; font-size: 15px }
+
+  /* Steckbrief: Bezeichnung über dem Wert */
+  .facts li { flex-direction: column; gap: 2px; padding: 12px 0 }
+  .facts li span { font-size: 14px }
+  .facts li b { text-align: left; font-size: 16px }
+
+  /* Seitenkopf */
+  .pagehead { padding-top: 44px; padding-bottom: 44px }
+  .pagehead h1 { font-size: 40px }
+  .pagehead::after { font-size: 180px; right: -10px; opacity: .8 }
+
+  /* Zeitstrahl */
+  .tl { padding-bottom: 30px }
+  .tl h3 { font-size: 19px }
+  .tl p { font-size: 15px }
+
+  /* Schlachten */
+  .battle { gap: 6px; padding: 22px 0 }
+  .battle .yr { font-size: 18px }
+  .battle h3 { font-size: 20px }
+  .battle p { font-size: 15px }
+  .win { margin-top: 8px }
+
+  /* Reich */
+  .crest { width: min(280px, 72vw) }
+  .map { border-radius: 18px }
+  .code li { padding: 16px 18px; font-size: 15px }
+
+  /* Zitate */
+  .bigquote blockquote { font-size: 24px; min-height: 6em }
+  .qbtn { width: 100%; min-height: 52px }
+  .quotes { columns: 1; margin-top: 8px }
+  .quotes figure { padding: 22px; border-radius: 18px; margin-bottom: 14px }
+  .quotes figure p { font-size: 18px }
+
+  .cta .btn { width: 100% }
+  footer .wrap { flex-direction: column }
+}
